@@ -1,0 +1,19 @@
+.nav-dropdown{position:relative}
+.nav-dropdown>summary{position:relative;display:inline-flex;align-items:center;gap:7px;list-style:none;color:#b8c0d2;font-size:14px;cursor:pointer;transition:color .2s}
+.nav-dropdown>summary::-webkit-details-marker{display:none}
+.nav-dropdown>summary:after{content:'';position:absolute;bottom:-8px;left:0;width:0;height:1px;background:var(--cyan);transition:width .25s}
+.nav-dropdown>summary:hover,.nav-dropdown>summary.active{color:#fff}
+.nav-dropdown[open]>summary:after,.nav-dropdown>summary:hover:after,.nav-dropdown>summary.active:after{width:100%}
+.nav-dropdown>summary i{font-size:10px;transition:transform .2s}
+.nav-dropdown[open]>summary i{transform:rotate(180deg)}
+.nav-dropdown-menu{position:absolute;top:calc(100% + 15px);left:-16px;z-index:5;min-width:220px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);box-shadow:0 14px 35px #0005}
+.nav-dropdown-menu a{display:block;padding:9px 11px;border-radius:6px;color:#aebbd1;font-size:13px;transition:background .2s,color .2s}
+.nav-dropdown-menu a:hover,.nav-dropdown-menu a:focus-visible{background:#ffffff0b;color:var(--cyan)}
+.nav-dropdown>summary:focus-visible,.nav-dropdown-menu a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media(max-width:760px){
+  .nav-links .nav-dropdown{border-bottom:1px solid #fff08}
+  .nav-links .nav-dropdown>summary{display:flex;padding:12px 4px}
+  .nav-links .nav-dropdown>summary:after{display:none}
+  .nav-links .nav-dropdown-menu{position:static;min-width:0;padding:0 0 8px 12px;border:0;border-radius:0;background:transparent;box-shadow:none}
+  .nav-links .nav-dropdown-menu a{padding:9px 4px;font-size:13px}
+}
